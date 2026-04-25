@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Terminal - Election Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" style="max-width: 450px; border-left: 8px solid var(--navy);">
+        <div style="text-align: center; margin-bottom: 32px;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🛡️</div>
+            <h1 style="color: var(--navy);">Management Terminal</h1>
+            <p class="subtitle">Secure Administrative Gateway | Authorized Personnel Only</p>
+        </div>
+        
+        <div class="form-group">
+            <label>Officer Identifier</label>
+            <input id="admin-user" placeholder="Enter Admin ID">
+        </div>
+        
+        <div class="form-group">
+            <label>Encryption Key (Password)</label>
+            <input id="admin-pass" type="password" placeholder="••••••••">
+        </div>
+        
+        <button onclick="adminLogin()" class="secondary">Secure Authentication</button>
+        
+        <div style="margin-top: 32px; text-align: center; border-top: 1px solid var(--border); padding-top: 24px;">
+            <a href="index.html" style="color: var(--text-sub); text-decoration: none; font-size: 0.9rem;">← Return to Citizen Portal</a>
+        </div>
+        
+        <div class="blockchain-badge" style="display: block; text-align: center; margin-top: 20px; background: rgba(211, 47, 47, 0.05); color: var(--danger);">
+            ⚠️ System Activity is Monitored and Logged
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

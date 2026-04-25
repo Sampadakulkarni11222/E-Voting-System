@@ -1,0 +1,334 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --saffron: #FF9933;
+    --white: #FFFFFF;
+    --green: #138808;
+    --navy: #000080;
+    --primary: var(--saffron);
+    --secondary: var(--green);
+    --bg: #fdfdfd;
+    --card: rgba(255, 255, 255, 0.8);
+    --text-main: #1a1a1a;
+    --text-sub: #4a4a4a;
+    --border: rgba(0, 0, 80, 0.1);
+    --success: #138808;
+    --danger: #d32f2f;
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(255, 153, 51, 0.1) 0%, rgba(255, 255, 255, 1) 50%, rgba(19, 136, 8, 0.1) 100%);
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Indian Flag Top Bar Decorative */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(to right, var(--saffron) 33.3%, var(--white) 33.3%, var(--white) 66.6%, var(--green) 66.6%);
+    z-index: 1000;
+}
+
+.container {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    width: 95%;
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::after {
+    content: '☸';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    font-size: 200px;
+    color: rgba(0, 0, 128, 0.03);
+    pointer-events: none;
+    z-index: -1;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 2.2rem;
+    background: linear-gradient(to right, var(--saffron), var(--navy), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+p.subtitle {
+    color: var(--text-sub);
+    font-size: 1rem;
+    margin-bottom: 32px;
+    font-weight: 400;
+}
+
+/* Tabs System */
+.tabs {
+    display: flex;
+    background: rgba(0, 0, 80, 0.05);
+    padding: 8px;
+    border-radius: 20px;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    transition: all 0.3s ease;
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+.tab-btn:hover {
+    color: var(--navy);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.tab-btn.active {
+    background: var(--white);
+    color: var(--navy);
+    box-shadow: 0 4px 12px rgba(0, 0, 128, 0.1);
+    border: 1px solid rgba(0, 0, 128, 0.1);
+}
+
+.tab-content {
+    display: none;
+    animation: slideUp 0.5s ease-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-main);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--saffron);
+    box-shadow: 0 0 0 4px rgba(255, 153, 51, 0.15);
+}
+
+button {
+    width: 100%;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--saffron), #ff7700);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(255, 153, 51, 0.3);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 153, 51, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button.secondary {
+    background: linear-gradient(135deg, var(--green), #0d6006);
+    box-shadow: 0 4px 15px rgba(19, 136, 8, 0.3);
+}
+
+/* Election Specifics */
+.candidate-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+    border-left: 6px solid var(--saffron);
+}
+
+.candidate-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    border-color: var(--navy);
+}
+
+.candidate-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.party-sign {
+    font-size: 1.8rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 128, 0.05);
+    border-radius: 12px;
+}
+
+.candidate-details h4 {
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 2px;
+}
+
+.candidate-details p {
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    font-weight: 600;
+}
+
+.vote-badge {
+    background: rgba(19, 136, 8, 0.1);
+    color: var(--green);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid rgba(19, 136, 8, 0.2);
+}
+
+.chart-container {
+    margin: 32px 0;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Hackathon Features UI */
+.live-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.pulse {
+    width: 10px;
+    height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(19, 136, 8, 0.7);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(19, 136, 8, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(19, 136, 8, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(19, 136, 8, 0); }
+}
+
+.blockchain-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: rgba(0, 0, 128, 0.08);
+    color: var(--navy);
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-sub);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Responsiveness */
+@media (max-width: 640px) {
+    .container { padding: 24px; margin: 10px; border-radius: 24px; }
+    .tabs { flex-direction: row; flex-wrap: wrap; }
+    .tab-btn { padding: 10px; font-size: 0.8rem; }
+    .candidate-card { flex-direction: column; gap: 20px; text-align: center; }
+    .candidate-info { flex-direction: column; }
+}

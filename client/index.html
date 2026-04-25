@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National E-Voting Portal - India</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" style="max-width: 480px;">
+        <div style="text-align: center; margin-bottom: 32px;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🗳️</div>
+            <h1>National E-Voting</h1>
+            <p class="subtitle">Official Participation Portal | Digital India</p>
+        </div>
+        
+        <div class="form-group">
+            <label>Aadhaar / Voter ID Username</label>
+            <input id="login-user" placeholder="Enter registration ID">
+        </div>
+        
+        <div class="form-group">
+            <label>Secure Access Key</label>
+            <input id="login-pass" type="password" placeholder="••••••••">
+        </div>
+        
+        <button onclick="login()">Authenticate & Enter</button>
+        
+        <div style="margin-top: 15px; text-align: right;">
+            <a href="forgot-password.html" style="color: var(--navy); font-size: 0.85rem; font-weight: 600; text-decoration: none;">Trouble Signing In?</a>
+        </div>
+        
+        <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 16px; text-align: center; border-top: 1px solid var(--border); padding-top: 24px;">
+            <a href="register.html" style="color: var(--green); font-weight: 700; text-decoration: none;">New Voter Registration</a>
+            <a href="admin-login.html" style="color: var(--text-sub); font-size: 0.8rem; text-decoration: none;">Official Management Terminal</a>
+        </div>
+        
+        <div class="blockchain-badge" style="display: block; text-align: center; margin-top: 20px;">
+            🛡️ Secured with End-to-End Encryption & Biometric Simulation
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
